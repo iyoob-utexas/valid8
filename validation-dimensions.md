@@ -36,6 +36,15 @@ This doc defines the dimensions only. It does not prescribe how to test for them
 
 ---
 
+## Two lightweight uses
+
+Not every check needs a full grid. Two small uses of the dimensions come up constantly:
+
+- **Fresh-context judge** (dimension 3, Cross-validate). The judge is a separate agent or person that receives only the original request and the finished artifact: never the conversation, design rationale, or fix history that produced it. A reviewer who watched the work being built is not independent, however careful. It returns `READY`, `NEEDS FIXES`, or `BLOCKED` with specific findings.
+- **Sensibility test** (dimension 4, plus a touch of 9). For an answer, summary, or recommendation rather than a system: (1) Are the proportions plausible, totals, ratios, and orders of magnitude? (2) Does each item hold up on its own? (3) Would it still make sense to someone in a different seat, such as the person who has to act on it? Three questions, one pass, cheapest model that can answer them.
+
+---
+
 ## How relevance works
 
 There is no separate relevance score to fill in. A dimension's relevance to a domain shows up in how much the domain has actually built for it: a dimension with many tests and Tier 1 gates is one the domain treats as important; a dimension with no tests at all is one the domain hasn't prioritized. Read relevance off the domain's own tier and severity model -- don't add a second scoring system on top of it.
